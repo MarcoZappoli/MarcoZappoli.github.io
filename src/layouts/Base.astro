@@ -1,14 +1,14 @@
 ---
 import 'katex/dist/katex.min.css';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource-variable/public-sans';
 import '../styles/global.css';
 import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${site.role}`;
 const nav = [
   { href: '/research/', label: 'Research' },
   { href: '/publications/', label: 'Publications' },
@@ -58,7 +58,7 @@ const path = Astro.url.pathname;
       <div class="wrap foot-inner">
         <div>
           <p class="brand">{site.name}</p>
-          <p class="eyebrow">{site.role} · {site.affiliation}</p>
+          <p class="meta">{site.role}, {site.affiliation}</p>
         </div>
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
@@ -77,14 +77,16 @@ const path = Astro.url.pathname;
   </body>
 </html>
 <style>
-  .nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--gutter); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); }
-  .brand { font-family: var(--serif); font-size: 20px; color: var(--ink); margin: 0; }
-  nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); flex-wrap: wrap; justify-content: flex-end; }
-  nav a { color: var(--ink); font-size: 15px; }
-  nav a[aria-current='page'] { color: var(--accent); }
+  .nav { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--gutter); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent); }
+  .brand { font: 600 19px/1.2 var(--serif); color: var(--ink); margin: 0; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); flex-wrap: wrap; justify-content: flex-end; font-family: var(--sans); }
+  nav a { color: var(--muted); font-size: 15px; font-weight: 500; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--particle); }
   #theme { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px; display: grid; place-items: center; }
-  .foot { border-top: 1px solid var(--rule); padding: 40px 0 56px; margin-top: 40px; }
+  .foot { border-top: 1px solid var(--rule); padding: 40px 0 56px; margin-top: 56px; }
+  .foot .meta { margin-top: 4px; }
   .foot-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .foot ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 15px; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px 22px; flex-wrap: wrap; align-items: center; font: 500 15px var(--sans); }
   @media (max-width: 560px) { .nav { flex-direction: column; align-items: flex-start; } nav { justify-content: flex-start; } }
 </style>

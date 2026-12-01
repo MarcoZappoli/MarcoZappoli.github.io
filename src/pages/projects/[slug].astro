@@ -21,7 +21,7 @@ const facts = [['Type', d.type], ['Year', String(d.year)], ['Field', d.field], [
 <Base title={d.title} description={d.summary}>
   <article>
     <header class="wrap head">
-      <p class="eyebrow"><a href="/projects/">Projects</a> · {d.category}</p>
+      <p class="meta"><a href="/projects/">Projects</a> / {d.category}</p>
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
       <dl class="facts">
@@ -65,18 +65,19 @@ const facts = [['Type', d.type], ['Year', String(d.year)], ['Field', d.field], [
 </script>
 <style>
   .head { padding: 64px var(--gutter) 24px; }
-  h1 { font-size: clamp(32px, 4.6vw, 56px); margin: 10px 0 16px; max-width: 30ch; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 78ch; }
+  h1 { font-size: clamp(34px, 4.8vw, 58px); line-height: 1.06; margin: 14px 0 18px; max-width: 24ch; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 64ch; }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 16px 0; margin: 28px 0 0; max-width: 1200px; }
-  dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-  dd { margin: 2px 0 0; font-weight: 500; }
+  .facts { font-family: var(--sans); font-size: 15.5px; }
+  dt { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  dd { margin: 2px 0 0; font-weight: 600; }
   .facts > div { flex: 0 1 auto; min-width: 110px; max-width: 60ch; }
   .facts > .team { flex-basis: 100%; max-width: none; }
   .report { display: inline-flex; align-items: center; gap: 8px; }
-  .lang { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; }
+  .lang { font: 500 13.5px var(--sans); color: var(--muted); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
   .cover { margin: 16px auto 8px; }
-  .cover video { display: block; width: 100%; height: auto; border-radius: 6px; }
-  .cover :global(img) { width: 100%; max-height: 560px; object-fit: contain; border-radius: 6px; }
-  .prose { max-width: 100ch; }
+  .cover video { display: block; width: 100%; height: auto; border-radius: 2px; }
+  .cover :global(img) { width: 100%; max-height: 560px; object-fit: contain; border-radius: 2px; }
+  .prose { max-width: 76ch; }
 </style>

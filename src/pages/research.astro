@@ -65,24 +65,23 @@ const tools = [
 ];
 ---
 <Base title="Research" description="Research questions, approach and status: vortex stretching and the energy cascade, inertial particles in shear turbulence, Lagrangian coherent structures; plus methods and tools.">
-  <div class="wrap head">
-    <p class="eyebrow">Research</p>
+  <div class="wrap page-head">
     <h1>How turbulence moves energy and what it carries</h1>
     <p class="lead">I study how turbulence transfers energy across scales and how it organises the particles it transports, combining direct numerical simulation, spectral closures, Lagrangian diagnostics and experiments.</p>
   </div>
 
-  {themes.map((t, i) => (
+  {themes.map((t) => (
     <section class="block theme">
       <div class="wrap two">
         <div class="prose">
-          <p class="eyebrow">Theme {i + 1} · {t.tag}</p>
+          <p class:list={['meta', { current: t.tag === 'Current' }]}>{t.tag === 'Current' ? 'Current work' : 'Previous work'}</p>
           <h2>{t.title}</h2>
           <dl class="qas">
             <div><dt>Question</dt><dd>{t.question}</dd></div>
             <div><dt>Approach</dt><dd>{t.approach}</dd></div>
             <div><dt>Status</dt><dd>{t.status}</dd></div>
           </dl>
-          <p class="links">{t.links.map(([l, h]) => <a href={h}>{l} →</a>)}</p>
+          <p class="links">{t.links.map(([l, h]) => <a href={h}>{l}</a>)}</p>
         </div>
         <figure>
           <Image src={t.img} alt={t.alt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 520px" />
@@ -94,7 +93,6 @@ const tools = [
 
   <section class="block">
     <div class="wrap">
-      <p class="eyebrow">Toolbox</p>
       <h2>Methods and tools</h2>
       <div class="tools">
         {tools.map((m) => (
@@ -109,24 +107,22 @@ const tools = [
   </section>
 </Base>
 <style>
-  .head { padding: 64px var(--gutter) 40px; }
-  h1 { font-size: clamp(36px, 5vw, 60px); margin: 10px 0 18px; max-width: 18ch; }
-  .lead { font-size: 20px; color: var(--muted); max-width: 62ch; }
+  .page-head { padding-bottom: 56px; }
   .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
   .prose h2 { margin-top: 8px; }
   .qas { margin: 18px 0 0; }
   .qas div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 8px 0; border-top: 1px solid var(--rule); }
-  .qas dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); padding-top: 4px; }
+  .qas dt { font: 600 14px var(--sans); color: var(--ink); padding-top: 5px; }
   .qas dd { margin: 0; }
-  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; font: 600 15px var(--sans); }
   figure { margin: 0; }
-  figure :global(img) { width: 100%; height: auto; border-radius: 6px; background: #fff; }
-  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
-  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
-  .tool { border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px; }
-  .tool h3 { font-size: 18px; margin: 0 0 6px; }
-  .tool p { margin: 0; color: var(--muted); font-size: 15px; }
-  .tool .used { margin-top: 10px; font-size: 14px; }
+  figure :global(img) { width: 100%; height: auto; border-radius: 2px; background: #fff; }
+  figcaption { font: 400 14.5px/1.55 var(--sans); color: var(--muted); margin-top: 10px; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 40px; margin-top: 8px; }
+  .tool { border-top: 1px solid var(--rule); padding: 18px 0 22px; }
+  .tool h3 { font-size: 20px; margin: 0 0 6px; }
+  .tool p { margin: 0; color: var(--muted); font-size: 16px; }
+  .tool .used { margin-top: 10px; font: 500 14.5px var(--sans); }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .qas div { grid-template-columns: 1fr; gap: 2px; } }
 </style>

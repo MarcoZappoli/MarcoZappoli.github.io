@@ -39,10 +39,10 @@ const params = {
 const { A, eps, period, St, R } = params;
 ---
 <canvas id="flow" aria-hidden="true"></canvas>
-<p class="eyebrow flow-caption">
-  Live: double gyre, A = {A}, ε = {eps}, ω = 2π/{period} ·
-  <span class="key tracer"></span> tracers ·
-  <span class="key inertial"></span> inertial particles, St = {St}, ρp/ρf = {R}
+<p class="flow-caption">
+  <span class="fig">Live simulation.</span> Time-periodic double gyre (A = {A}, ε = {eps}, ω = 2π/{period}).
+  <span class="key tracer"></span>Tracers follow the flow;
+  <span class="key inertial"></span>inertial particles (St = {St}, ρ<sub>p</sub>/ρ<sub>f</sub> = {R}) leave it and cluster.
 </p>
 <script define:vars={{ params }}>
   const c = document.getElementById('flow');
@@ -169,8 +169,10 @@ const { A, eps, period, St, R } = params;
 </script>
 <style>
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .flow-caption { text-transform: none; letter-spacing: 0.03em; position: absolute; bottom: 16px; right: var(--gutter); font-size: 11px; max-width: calc(100% - 2 * var(--gutter)); text-align: right; z-index: 1; }
-  .key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; margin-left: 4px; }
+  .flow-caption { position: absolute; bottom: 18px; left: var(--gutter); right: var(--gutter); margin: 0; font: 400 12.5px/1.5 var(--sans); color: var(--muted); max-width: 72ch; z-index: 1; }
+  .flow-caption .fig { font-weight: 600; color: var(--ink); }
+  .flow-caption sub { font-size: 0.75em; }
+  .key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: 0; margin: 0 5px 0 4px; }
   .key.tracer { background: var(--flow-tracer); }
   .key.inertial { background: var(--flow-inertial); }
 </style>

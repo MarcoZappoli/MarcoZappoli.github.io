@@ -8,16 +8,16 @@ const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
 ---
 <Base title="Projects" description="Research and engineering projects: DNS, CFD, experiments, aircraft design and scientific software.">
   <div class="wrap">
-    <header class="head">
-      <p class="eyebrow">Projects</p>
+    <header class="page-head">
       <h1>Projects</h1>
+      <p class="lead">Simulations, experiments and design studies, from MSc coursework to current research.</p>
       <div class="filters" role="group" aria-label="Filter by category">
         {categories.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
       </div>
     </header>
     {sections.map((s) => (
       <section class="group" id={s.folder}>
-        <h2 class="eyebrow">{s.label}</h2>
+        <h2 class="group-title">{s.label}</h2>
         <p class="blurb">{s.blurb}</p>
         <div class="grid">
           {s.items.map((p) => <div class="item" data-cat={p.data.category}><ProjectCard project={p} /></div>)}
@@ -36,13 +36,12 @@ const categories = ['All', ...new Set(projects.map((p) => p.data.category))];
   }));
 </script>
 <style>
-  .head { padding: 64px 0 32px; }
-  h1 { font-size: clamp(36px, 5vw, 60px); margin: 10px 0 20px; }
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-  .filters button { font: 500 14px var(--sans); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+  .page-head { padding-bottom: 40px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+  .filters button { font: 500 14.5px var(--sans); padding: 7px 14px; border-radius: 3px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; }
+  .filters button:hover { border-color: var(--ink); }
   .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .group { padding: 28px 0 40px; border-top: 1px solid var(--rule); }
-  .group h2 { color: var(--accent); margin: 0; }
-  .blurb { color: var(--muted); margin: 6px 0 24px; }
+  .group { padding: 16px 0 48px; }
+  .blurb { color: var(--muted); margin: 12px 0 28px; max-width: 68ch; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 40px 36px; }
 </style>
